@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Périgord Noir — 5 giorni da Le Buisson-de-Cadouin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,560;9..144,860&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{
+  --pierre:#ECE4D3;      /* limestone, fondo */
+  --pierre-2:#F6F0E4;    /* card chiara */
+  --ardoise:#242E38;     /* ardesia, struttura scura */
+  --ardoise-2:#313D49;
+  --dordogne:#3C6661;    /* teal del fiume */
+  --chene:#5E6B3E;       /* verde quercia */
+  --ocre:#A9792A;        /* oro calcareo */
+  --ocre-soft:#D7B25A;
+  --plomb:#75618A;       /* prugna (preistoria) */
+  --brique:#9A4E37;      /* terracotta scura */
+  --encre:#211D16;
+  --encre-soft:#5E5547;
+  --ligne:rgba(33,29,22,.14);
+  --ligne-2:rgba(33,29,22,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--pierre);color:var(--encre);
+  font-family:"Inter",system-ui,sans-serif;font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:"Fraunces",Georgia,serif;font-weight:560;line-height:1.08;margin:0}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+a{color:var(--dordogne)}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:78vh;display:flex;align-items:flex-end;overflow:hidden;background:var(--ardoise)}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%}
+.hero-veil{position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(20,26,32,.30) 0%,rgba(20,26,32,.12) 30%,rgba(20,26,32,.62) 78%,rgba(20,26,32,.92) 100%);}
+.hero-inner{position:relative;z-index:2;color:#F3ECDC;padding:0 24px 56px;max-width:1080px;margin:0 auto;width:100%}
+.eyebrow{font-family:"JetBrains Mono",monospace;font-size:12.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--ocre-soft);margin-bottom:18px}
+.hero h1{font-size:clamp(46px,8.5vw,104px);font-weight:860;letter-spacing:-.015em;color:#F6EFDF;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.hero h1 em{font-style:italic;font-weight:400;color:var(--ocre-soft)}
+.hero-sub{font-size:clamp(16px,2.2vw,21px);max-width:46ch;margin-top:18px;color:#E9E0CE;font-weight:400}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:26px;font-family:"JetBrains Mono",monospace;font-size:13px;color:#D9CFB9}
+.hero-meta b{color:#F6EFDF;font-weight:700}
+
+/* ---------- SEZIONI ---------- */
+section{padding:78px 0}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:30px;flex-wrap:wrap}
+.sec-num{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--ocre);letter-spacing:.1em;padding-top:6px}
+.sec-head h2{font-size:clamp(30px,4.6vw,46px);letter-spacing:-.01em}
+.lead{font-size:19px;max-width:64ch;color:var(--encre-soft)}
+
+/* carattere / due colonne */
+.split{display:grid;grid-template-columns:1.15fr 1fr;gap:30px;margin-top:34px}
+.panel{background:var(--pierre-2);border:1px solid var(--ligne);border-radius:16px;padding:30px 30px 26px}
+.panel.dark{background:var(--ardoise);color:#EAE1CF;border-color:transparent}
+.panel h3{font-size:23px;margin-bottom:6px}
+.panel.dark h3{color:#F4ECDB}
+.panel .pp{color:var(--encre-soft);font-size:15.5px;margin:14px 0 0}
+.panel.dark .pp{color:#CFC6B4}
+.tagline{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--brique)}
+.panel.dark .tagline{color:var(--ocre-soft)}
+.no-list{list-style:none;padding:0;margin:16px 0 0}
+.no-list li{display:flex;gap:12px;padding:11px 0;border-top:1px solid rgba(255,255,255,.1);font-size:15px;color:#DDD4C2}
+.no-list li:first-child{border-top:none}
+.no-list .x{color:var(--ocre-soft);font-weight:700;flex:none}
+
+/* ---------- PREVENTIVO ---------- */
+.budget{background:var(--ardoise);color:#EAE1CF}
+.budget .sec-num{color:var(--ocre-soft)}
+.budget .sec-head h2{color:#F5EDDC}
+.budget .lead{color:#C8BFAD}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:8px}
+.cost-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:20px 18px}
+.cost-card .k{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#B3A98F}
+.cost-card .v{font-family:"JetBrains Mono",monospace;font-size:30px;font-weight:700;color:#F6EFDF;margin-top:10px;line-height:1}
+.cost-card .u{font-size:12px;color:#9A917B;margin-top:7px;font-family:"Inter"}
+.cost-card.accent{background:linear-gradient(160deg,rgba(169,121,42,.30),rgba(169,121,42,.08));border-color:rgba(215,178,90,.4)}
+.cost-card.accent .v{color:var(--ocre-soft)}
+
+.calc{margin-top:26px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:24px;display:grid;grid-template-columns:1.3fr 1fr;gap:30px}
+.calc h3{font-size:20px;color:#F4ECDB;margin-bottom:4px}
+.calc .hint{font-size:13px;color:#A89E86;margin-bottom:18px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+.field label{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#B3A98F;margin-bottom:6px;font-family:"JetBrains Mono",monospace}
+.field input{width:100%;background:#1B232B;border:1px solid rgba(255,255,255,.16);border-radius:9px;color:#F6EFDF;
+  font-family:"JetBrains Mono",monospace;font-size:17px;padding:10px 12px;outline:none}
+.field input:focus{border-color:var(--ocre-soft);box-shadow:0 0 0 3px rgba(215,178,90,.18)}
+.readout{align-self:start;background:#1B232B;border:1px solid rgba(255,255,255,.12);border-radius:13px;padding:6px 20px 12px}
+.readline{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.09)}
+.readline:last-child{border-bottom:none}
+.readline .rk{font-size:13.5px;color:#C8BFAD}
+.readline .rv{font-family:"JetBrains Mono",monospace;font-size:17px;color:#F6EFDF;font-weight:500}
+.readline.total .rk{color:#F4ECDB;font-weight:600;font-family:"Fraunces",serif;font-size:18px}
+.readline.total .rv{font-size:24px;font-weight:700;color:var(--ocre-soft)}
+.toll-toggle{display:flex;align-items:center;gap:9px;margin-top:14px;font-size:13px;color:#B3A98F;cursor:pointer;user-select:none}
+.toll-toggle input{width:16px;height:16px;accent-color:var(--ocre)}
+
+/* ---------- ITINERARIO ---------- */
+.days{display:flex;flex-direction:column;gap:30px;margin-top:10px}
+.day{background:var(--pierre-2);border:1px solid var(--ligne);border-radius:18px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr}
+.day:nth-child(even){grid-template-columns:1fr 1fr}
+.day-media{position:relative;background:var(--ardoise);min-height:340px;display:grid;grid-auto-flow:row}
+.day-media.grid4{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.shot{position:relative;overflow:hidden;background:linear-gradient(150deg,var(--ardoise-2),#1a222a)}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s ease}
+.day:hover .shot img{transform:scale(1.045)}
+.shot .shot-label{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:10px 12px;color:#EFE7D5;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.08em;
+  background:linear-gradient(0deg,rgba(18,23,29,.78),transparent)}
+.day-body{padding:32px 34px}
+.day-kicker{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.day-no{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.2em;color:#fff;background:var(--ardoise);padding:5px 11px;border-radius:20px}
+.day-theme{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ocre)}
+.day h3{font-size:28px;letter-spacing:-.01em;margin-bottom:6px}
+.day-intro{color:var(--encre-soft);font-size:15px;margin:0 0 20px}
+.stops{list-style:none;padding:0;margin:0}
+.stop{display:flex;gap:14px;padding:15px 0;border-top:1px solid var(--ligne-2)}
+.stop:first-child{border-top:none}
+.dot{flex:none;width:11px;height:11px;border-radius:50%;margin-top:6px}
+.stop-main{flex:1;min-width:0}
+.stop-name{font-weight:600;font-size:15.5px}
+.stop-desc{font-size:13.5px;color:var(--encre-soft);margin-top:2px}
+.stop-tags{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:7px}
+.cat{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:20px;border:1px solid var(--ligne)}
+.chip{font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:7px;white-space:nowrap}
+.chip.pay{background:rgba(169,121,42,.16);color:var(--ocre)}
+.chip.free{background:rgba(94,107,62,.16);color:var(--chene)}
+.day-foot{display:flex;justify-content:space-between;align-items:center;margin-top:22px;padding-top:16px;border-top:1px solid var(--ligne)}
+.day-foot .lbl{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--encre-soft);font-family:"JetBrains Mono",monospace}
+.day-foot .amt{font-family:"JetBrains Mono",monospace;font-size:20px;font-weight:700}
+
+/* colori categoria */
+.c-castello{background:var(--ardoise)}
+.c-borgo{background:var(--dordogne)}
+.c-bosco{background:var(--chene)}
+.c-preistoria{background:var(--plomb)}
+.c-giardino{background:#7d8a4e}
+
+/* ---------- MAPPA ---------- */
+.mapsec{background:var(--ardoise);color:#EAE1CF}
+.mapsec .sec-num{color:var(--ocre-soft)}
+.mapsec .sec-head h2{color:#F5EDDC}
+.mapsec .lead{color:#C8BFAD}
+#map{height:540px;width:100%;border-radius:16px;border:1px solid rgba(255,255,255,.14);margin-top:6px;background:#1b232b;z-index:1}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:20px}
+.legend span{display:flex;align-items:center;gap:9px;font-size:13px;color:#CFC6B4;font-family:"JetBrains Mono",monospace}
+.legend i{width:13px;height:13px;border-radius:50%;display:inline-block;border:2px solid rgba(255,255,255,.6)}
+.leaflet-popup-content{font-family:"Inter",sans-serif;font-size:13.5px}
+.leaflet-popup-content b{font-family:"Fraunces",serif;font-size:15px}
+
+/* ---------- NOTE ---------- */
+.notes{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 26px;margin-top:24px}
+.note{display:flex;gap:14px;padding:18px 20px;background:var(--pierre-2);border:1px solid var(--ligne);border-radius:13px}
+.note .n{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--ocre);flex:none;font-weight:700}
+.note p{margin:0;font-size:14.5px;color:var(--encre-soft)}
+.note b{color:var(--encre)}
+
+/* ---------- FOOTER ---------- */
+footer{background:var(--ardoise);color:#A89E86;padding:44px 0;font-size:13px;font-family:"JetBrains Mono",monospace}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer b{color:#E9E0CE}
+
+@media(max-width:880px){
+  .split{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr 1fr}
+  .calc{grid-template-columns:1fr}
+  .day,.day:nth-child(even){grid-template-columns:1fr}
+  .day-media{min-height:240px}
+  .notes{grid-template-columns:1fr}
+  .fields{grid-template-columns:1fr 1fr}
+}
+@media(max-width:540px){
+  .cards{grid-template-columns:1fr}
+  section{padding:56px 0}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <img class="hero-img" alt="Château de Beynac sulla scogliera della Dordogna"
+    src="https://lh3.googleusercontent.com/place-photos/AJRVUZP_YYnPu2Cgn6rMPDMgT_ejisouhgOTs3TfNg0pH8zjnPXQeoiQckJPD6zriMvZMgS06tjSQaIB36P7vQp_Eh8ec6lvuOQX_2CHK7kQZDEOMELWerqKI3GEIVoz-9lyuI68FwPHrI_C6hxBzPwEWEYiMg=s4800-w1600-h900"
+    onerror="this.style.display='none'">
+  <div class="hero-veil"></div>
+  <div class="hero-inner">
+    <div class="eyebrow">Périgord Noir · Dordogna</div>
+    <h1>Valle dei<br><em>cinque castelli</em></h1>
+    <p class="hero-sub">Cinque giorni tra fortezze medievali, borghi di pietra e boschi di quercia, con base a casa dell'amico a Le Buisson-de-Cadouin.</p>
+    <div class="hero-meta">
+      <div><b>Base</b> · Le Buisson-de-Cadouin (24)</div>
+      <div><b>Durata</b> · 5 giorni</div>
+      <div><b>Da</b> · Missaglia (LC) · ~1.130 km</div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ LA ZONA ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <h2>Che zona è</h2>
+    </div>
+    <p class="lead">Il Périgord Noir è l'opposto di una destinazione mondana: campagna profonda fatta di pietra calcarea, gastronomia e patrimonio. Si assapora lentamente — il bello sta proprio in quello che le manca.</p>
+
+    <div class="split">
+      <div class="panel">
+        <span class="tagline">Cosa aspettarti</span>
+        <h3>Pietra, fiume e querce</h3>
+        <p class="pp">Fortezze a strapiombo sulla Dordogna, borghi classificati tra i "Plus Beaux Villages de France", il centro medievale di Sarlat, la preistoria di Lascaux e la foresta della Bessède attorno a Cadouin. D'estate ci si bagna nei fiumi e si fa canoa: è il vero passatempo locale.</p>
+        <p class="pp">A tavola è gloriosa ma mono-tematica: anatra, oca, foie gras, tartufo, funghi e noci. Spettacolare per qualche giorno; cerca varietà internazionale e l'offerta cala.</p>
+      </div>
+      <div class="panel dark">
+        <span class="tagline">Cosa NON troverai</span>
+        <h3>Niente movida</h3>
+        <ul class="no-list">
+          <li><span class="x">—</span><div><b>Vita notturna</b>: praticamente zero. Le piazzette di Sarlat d'estate sono vive fino a tardi, ma per club e nightlife serve Bordeaux (1h30–2h).</div></li>
+          <li><span class="x">—</span><div><b>Moda e shopping</b>: niente boutique di lusso né centri commerciali. Solo artigianato e mercati (foie gras, noci, coltelli).</div></li>
+          <li><span class="x">—</span><div><b>Mare</b>: sei nell'entroterra. In compenso fiumi balneabili e kayak.</div></li>
+          <li><span class="x">—</span><div><b>Comodità urbane</b>: auto indispensabile, pause pranzo sacre (12:30–14:30), molte chiusure domenica e lunedì.</div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PREVENTIVO ============ -->
+<section class="budget">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <h2>Preventivo</h2>
+    </div>
+    <p class="lead">Stima indicativa per un'auto, andata/ritorno da Missaglia, e biglietti di castelli e musei a persona. Borghi, bastide e boschi sono gratis.</p>
+
+    <div class="cards">
+      <div class="cost-card">
+        <div class="k">Distanza A/R</div>
+        <div class="v" id="c-km">2.260</div>
+        <div class="u">km · via Fréjus–Brive</div>
+      </div>
+      <div class="cost-card accent">
+        <div class="k">Benzina A/R</div>
+        <div class="v"><span id="c-fuel">264</span>€</div>
+        <div class="u">~6,5 l/100km · 1,80 €/l</div>
+      </div>
+      <div class="cost-card">
+        <div class="k">Biglietti / persona</div>
+        <div class="v">68€</div>
+        <div class="u">Cadouin + castelli + Lascaux</div>
+      </div>
+      <div class="cost-card">
+        <div class="k">Pedaggi + traforo</div>
+        <div class="v">~325€</div>
+        <div class="u">stima A/R, opzionale</div>
+      </div>
+    </div>
+
+    <div class="calc">
+      <div>
+        <h3>Calcola il tuo preventivo</h3>
+        <p class="hint">Modifica i valori in base alla tua auto e alle persone in viaggio.</p>
+        <div class="fields">
+          <div class="field"><label>km (sola andata)</label><input id="in-km" type="number" value="1130" min="0" step="10"></div>
+          <div class="field"><label>Consumo l/100km</label><input id="in-cons" type="number" value="6.5" min="1" step="0.1"></div>
+          <div class="field"><label>Prezzo €/litro</label><input id="in-price" type="number" value="1.80" min="0.5" step="0.05"></div>
+          <div class="field"><label>Persone (adulti)</label><input id="in-people" type="number" value="2" min="1" step="1"></div>
+        </div>
+        <label class="toll-toggle"><input type="checkbox" id="in-toll"> Includi pedaggi + traforo (~325€ A/R)</label>
+      </div>
+      <div class="readout">
+        <div class="readline"><span class="rk">Litri totali (A/R)</span><span class="rv mono"><span id="r-liters">147</span> l</span></div>
+        <div class="readline"><span class="rk">Benzina (A/R)</span><span class="rv mono"><span id="r-fuel">264</span> €</span></div>
+        <div class="readline"><span class="rk">Biglietti (× persone)</span><span class="rv mono"><span id="r-tickets">136</span> €</span></div>
+        <div class="readline"><span class="rk" id="r-toll-k">Pedaggi + traforo</span><span class="rv mono"><span id="r-toll">0</span> €</span></div>
+        <div class="readline total"><span class="rk">Totale viaggio</span><span class="rv mono"><span id="r-total">400</span> €</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ITINERARIO ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <h2>Cinque giorni</h2>
+    </div>
+    <p class="lead">Due giornate di castelli, le altre dedicate a borghi medievali gratuiti, passeggiate e boschi — più tempo lento con l'amico, che è poi il motivo del viaggio.</p>
+
+    <div class="days">
+
+      <!-- DAY 1 -->
+      <article class="day">
+        <div class="day-media">
+          <figure class="shot">
+            <img loading="lazy" alt="Chiostro di Cadouin" onerror="this.style.display='none'"
+              src="https://lh3.googleusercontent.com/place-photos/AJRVUZP3FD-NZv4LUbd1fm6jtK-y5OEpMTe615LnNuxfnnH9BgSFCv2wCR4lHF5OaQCB7xiNfR-t7i9dTQdR5x-G2UJigtgijMP7AfsSpYecLLO-Q2wXU1c1FvKbFYnzmE286utv46ObcUIXg3i6_hE=s4800-w1200-h800">
+            <figcaption class="shot-label">Chiostro di Cadouin · UNESCO</figcaption>
+          </figure>
+        </div>
+        <div class="day-body">
+          <div class="day-kicker"><span class="day-no">Giorno 01</span><span class="day-theme">Arrivo · soft</span></div>
+          <h3>Cadouin e la confluenza</h3>
+          <p class="day-intro">Ritrovo con l'amico, l'abbazia a due passi e una prima passeggiata facile dove si incontrano la Dordogna e la Vézère.</p>
+          <ul class="stops">
+            <li class="stop"><span class="dot c-castello"></span><div class="stop-main">
+              <div class="stop-name">Abbazia & Chiostro di Cadouin</div>
+              <div class="stop-desc">Chiostro gotico flamboyant, tappa sui cammini di Santiago. ~1h30 con audioguida.</div>
+              <div class="stop-tags"><span class="cat">Patrimonio</span><span class="chip pay">8 €</span></div>
+            </div></li>
+            <li class="stop"><span class="dot c-borgo"></span><div class="stop-main">
+              <div class="stop-name">Limeuil</div>
+              <div class="stop-desc">Uno dei "Plus Beaux Villages", spiaggia fluviale alla confluenza dei due fiumi.</div>
+              <div class="stop-tags"><span class="cat">Borgo</span><span class="chip free">Gratis</span></div>
+            </div></li>
+            <li class="stop"><span class="dot c-bosco"></span><div class="stop-main">
+              <div class="stop-name">Forêt de la Bessède</div>
+              <div class="stop-desc">Passeggiata nei boschi di quercia attorno a Cadouin.</div>
+              <div class="stop-tags"><span class="cat">Bosco</span><span class="chip free">Gratis</span></div>
+            </div></li>
+          </ul>
+          <div class="day-foot"><span class="lbl">Biglietti / persona</span><span class="amt mono">8 €</span></div>
+        </div>
+      </article>
+
+      <!-- DAY 2 -->
+      <article class="day">
+        <div class="day-media grid4">
+          <figure class="shot"><img loading="lazy" alt="Château de Castelnaud" onerror="this.style.display='none'"
+            src="https://lh3.googleusercontent.com/place-photos/AJRVUZPXAyIYf6aWSPm7PwMAEDp72JmUOM1vkWl2LwYptu6Pmo7FyvdmZEd5Vvd_uVTFqBmyWcKt-jSNt5vArQ-yJ3ztI0gKgitMvTomw5e3V1_XSbX1Bf1ddRPpyb9WBFeWXkxav9N94WfXNJTk=s4800-w800-h600">
+            <figcaption class="shot-label">Castelnaud</figcaption></figure>
+          <figure class="shot"><img loading="lazy" alt="Jardins de Marqueyssac" onerror="this.style.display='none'"
+            src="https://lh3.googleusercontent.com/place-photos/AJRVUZO58qTPQTxMA0Nzx9xIA5T-nZGVSB8fKA0XoIhA2Nq7WhE6Y1TcQcn8ZPeVLegcy4rPh4QnFDjctmxqQ7JEjDoRSBRHZjRqIIuCnVz3GhGawYn1PATvEfRYvPl8zV64RC6SDBL8o_XTXdh1bg=s4800-w800-h600">
+            <figcaption class="shot-label">Marqueyssac</figcaption></figure>
+          <figure class="shot"><img loading="lazy" alt="La Roque-Gageac" onerror="this.style.display='none'"
+            src="https://lh3.googleusercontent.com/place-photos/AJRVUZPkf73E_OnaJX9BaSfH20F1ZsNsjTcyalQlvVLYsnUyuNSx_L7e4WrCqVAeHlvLDHEZWdMis0dX5sQ3nTI-E1Fdu2_eM-TxMgNVi9UJxcsLxLxvR4iUDfOggmUb0C9dFk4QmUm9_iHnPkjJ=s4800-w670-h492">
+            <figcaption class="shot-label">La Roque-Gageac</figcaption></figure>
+          <figure class="shot"><img loading="lazy" alt="Château de Beynac" onerror="this.style.display='none'"
+            src="https://lh3.googleusercontent.com/place-photos/AJRVUZP_YYnPu2Cgn6rMPDMgT_ejisouhgOTs3TfNg0pH8zjnPXQeoiQckJPD6zriMvZMgS06tjSQaIB36P7vQp_Eh8ec6lvuOQX_2CHK7kQZDEOMELWerqKI3GEIVoz-9lyuI68FwPHrI_C6hxBzPwEWEYiMg=s4800-w800-h600">
+            <figcaption class="shot-label">Beynac</figcaption></figure>
+        </div>
+        <div class="day-body">
+          <div class="day-kicker"><span class="day-no">Giorno 02</span><span class="day-theme">Il giorno clou</span></div>
+          <h3>La valle dei 5 castelli</h3>
+          <p class="day-intro">Due fortezze rivali una di fronte all'altra, i giardini panoramici e un borgo sull'acqua. Tutto entro 15 minuti l'uno dall'altro.</p>
+          <ul class="stops">
+            <li class="stop"><span class="dot c-castello"></span><div class="stop-main">
+              <div class="stop-name">Château de Castelnaud</div>
+              <div class="stop-desc">Museo della guerra nel Medioevo: armi, armature e il trebuchet in azione.</div>
+              <div class="stop-tags"><span class="cat">Castello</span><span class="chip pay">13,60 €</span></div>
+            </div></li>
+            <li class="stop"><span class="dot c-giardino"></span><div class="stop-main">
+              <div class="stop-name">Jardins de Marqueyssac</div>
+              <div class="stop-desc">Giardini di bosso scolpiti e belvedere a 130 m sulla valle. Combinato con Castelnaud a 24,50 €.</div>
+              <div class="stop-tags"><span class="cat">Giardino</span><span class="chip pay">combo 24,50 €</span></div>
+            </div></li>
+            <li class="stop"><span class="dot c-borgo"></span><div class="stop-main">
+              <div class="stop-name">La Roque-Gageac</div>
+              <div class="stop-desc">Borgo incastonato nella roccia. Giro in gabarre sulla Dordogna (opzionale).</div>
+              <div class="stop-tags"><span class="cat">Borgo</span><span class="chip free">Gratis</span></div>
+            </div></li>
+            <li class="stop"><span class="dot c-castello"></span><div class="stop-main">
+              <div class="stop-name">Château de Beynac</div>
+              <div class="stop-desc">Il castello-forte più autentico del Périgord, a picco sul fiume. Parcheggia in alto al borgo.</div>
+              <div class="stop-tags"><span class="cat">Castello</span><span class="chip pay">12,50 €</span></div>
+            </div></li>
+          </ul>
+          <div class="day-foot"><span class="lbl">Biglietti / persona</span><span class="amt mono">37 €</span></div>
+        </div>
+      </article>
+
+      <!-- DAY 3 -->
+      <article class="day">
+        <div class="day-media grid4">
+          <figure class="shot"><img loading="lazy" alt="Sarlat-la-Canéda" onerror="this.style.display='none'"
+            src="https://lh3.googleusercontent.com/place-photos/AJRVUZNCVGAxtMD9H307UHv0_ErG50Ko1jVIE0q2ubY9zymakMyOglt7PTKI2Ilu4QIKo7mLBiVMDw7CBZqJ4rY1SioSA_oDTRPKCgHifCiGnrg_bJe76N8mEZL--mSz8TiHOko6KxyGeMLIza0u=s4800-w800-h600">
+            <figcaption class="shot-label">Sarlat</figcaption></figure>
+          <figure class="shot"><img loading="lazy" alt="Domme" onerror="this.style.display='none'"
+            src="https://lh3.googleusercontent.com/place-photos/AJRVUZMciZKgaWTF3B094qnjjo3Y41TDmlOlEsLYyXKqvg1tUaBeydZy6HqpS5cyvBTRuN3hf5u8DAhGJL05gUlA6237KTzL82Qt2IAoXE6Cc-VIN14zw_kFTS2YKaI7X17R6KB00i4cv3zrEjrs=s4800-w800-h600">
+            <figcaption class="shot-label">Domme</figcaption></figure>
+        </div>
+        <div class="day-body">
+          <div class="day-kicker"><span class="day-no">Giorno 03</span><span class="day-theme">Giornata gratis</span></div>
+          <h3>Sarlat e la bastide di Domme</h3>
+          <p class="day-intro">Città medievale e cittadella arroccata: ritmo più rilassato, bellissimo se capita di sabato per il mercato.</p>
+          <ul class="stops">
+            <li class="stop"><span class="dot c-borgo"></span><div class="stop-main">
+              <div class="stop-name">Sarlat-la-Canéda</div>
+              <div class="stop-desc">Il centro medievale meglio conservato di Francia. Mercato il sabato mattina.</div>
+              <div class="stop-tags"><span class="cat">Città</span><span class="chip free">Gratis</span></div>
+            </div></li>
+            <li class="stop"><span class="dot c-borgo"></span><div class="stop-main">
+              <div class="stop-name">Domme</div>
+              <div class="stop-desc">Bastide panoramica sulla valle. Le grotte sotto la cittadella sono opzionali (~9 €).</div>
+              <div class="stop-tags"><span class="cat">Borgo</span><span class="chip free">Gratis</span></div>
+            </div></li>
+          </ul>
+          <div class="day-foot"><span class="lbl">Biglietti / persona</span><span class="amt mono">0 €</span></div>
+        </div>
+      </article>
+
+      <!-- DAY 4 -->
+      <article class="day">
+        <div class="day-media">
+          <figure class="shot"><img loading="lazy" alt="Lascaux IV" onerror="this.style.display='none'"
+            src="https://lh3.googleusercontent.com/place-photos/AJRVUZORoi5CBO3alU-ZH7IS-Zvr8SYgVlf8Qj7bmK5N8Eah-_t-IQXXhZZ5RPnol9JzWzbGyUqDLAxzSisdraZhTk9E7gUWR2RTIrbLkYRjwef567Lc8gH-BRJJ4SwhPiiTb1Q4b4mDmy3loV9SWb_YXFc9=s4800-w1200-h800">
+            <figcaption class="shot-label">Lascaux IV · Montignac</figcaption></figure>
+        </div>
+        <div class="day-body">
+          <div class="day-kicker"><span class="day-no">Giorno 04</span><span class="day-theme">Preistoria · natura</span></div>
+          <h3>Lascaux e la valle Vézère</h3>
+          <p class="day-intro">Salto a nord verso Montignac per la grotta più famosa del mondo (la replica), poi falesie e boschi lungo la Vézère.</p>
+          <ul class="stops">
+            <li class="stop"><span class="dot c-preistoria"></span><div class="stop-main">
+              <div class="stop-name">Lascaux IV</div>
+              <div class="stop-desc">Replica integrale della grotta, audioguida in 9 lingue. <b>Prenota online</b>: ingressi a orario fisso.</div>
+              <div class="stop-tags"><span class="cat">Preistoria</span><span class="chip pay">23 €</span></div>
+            </div></li>
+            <li class="stop"><span class="dot c-bosco"></span><div class="stop-main">
+              <div class="stop-name">Valle della Vézère · Les Eyzies</div>
+              <div class="stop-desc">Passeggiata tra falesie, ripari preistorici e boschi. Capitale mondiale della preistoria.</div>
+              <div class="stop-tags"><span class="cat">Passeggiata</span><span class="chip free">Gratis</span></div>
+            </div></li>
+          </ul>
+          <div class="day-foot"><span class="lbl">Biglietti / persona</span><span class="amt mono">23 €</span></div>
+        </div>
+      </article>
+
+      <!-- DAY 5 -->
+      <article class="day">
+        <div class="day-media">
+          <figure class="shot"><img loading="lazy" alt="Château des Milandes" onerror="this.style.display='none'"
+            src="https://lh3.googleusercontent.com/place-photos/AJRVUZO7jvMQIW5IPcDraxntG1c3AvsEUFkBVoxFO_A0aplzGVhYFdkVgbI1aNfYavQWKiP_UdZI6EB-iQhgcWrLCp29Krq0zk6ruZYJKjEJTCbeWp0SmlHQlWQmLsUC6l18iIDFiQep7SaUjNbCbg=s4800-w1200-h800">
+            <figcaption class="shot-label">Château des Milandes (opzionale)</figcaption></figure>
+        </div>
+        <div class="day-body">
+          <div class="day-kicker"><span class="day-no">Giorno 05</span><span class="day-theme">Bastide · boschi</span></div>
+          <h3>Borghi medievali e querce</h3>
+          <p class="day-intro">Ultimo giorno tra le bastide più belle del Périgord e i boschi, con un castello opzionale prima dei saluti.</p>
+          <ul class="stops">
+            <li class="stop"><span class="dot c-borgo"></span><div class="stop-main">
+              <div class="stop-name">Belvès</div>
+              <div class="stop-desc">"Plus Beaux Villages", borgo arroccato sulla valle della Nauze. A 15 min dalla base.</div>
+              <div class="stop-tags"><span class="cat">Borgo</span><span class="chip free">Gratis</span></div>
+            </div></li>
+            <li class="stop"><span class="dot c-borgo"></span><div class="stop-main">
+              <div class="stop-name">Monpazier</div>
+              <div class="stop-desc">La bastide meglio conservata di Francia: piazza con arcate e portici del XIII secolo.</div>
+              <div class="stop-tags"><span class="cat">Bastide</span><span class="chip free">Gratis</span></div>
+            </div></li>
+            <li class="stop"><span class="dot c-castello"></span><div class="stop-main">
+              <div class="stop-name">Château des Milandes <em>· opzionale</em></div>
+              <div class="stop-desc">La casa di Joséphine Baker, con spettacolo di rapaci incluso e audioguida gratuita.</div>
+              <div class="stop-tags"><span class="cat">Castello</span><span class="chip pay">~14 € opz.</span></div>
+            </div></li>
+          </ul>
+          <div class="day-foot"><span class="lbl">Biglietti / persona</span><span class="amt mono">0 €</span></div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ MAPPA ============ -->
+<section class="mapsec">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <h2>La mappa</h2>
+    </div>
+    <p class="lead">Tutte le tappe color-codate per giornata, con base a Le Buisson-de-Cadouin. Ogni sito è a 30–60 minuti di auto.</p>
+    <div id="map"></div>
+    <div class="legend">
+      <span><i style="background:#242E38"></i> Base</span>
+      <span><i style="background:#D7B25A"></i> Giorno 1</span>
+      <span><i style="background:#3C6661"></i> Giorno 2</span>
+      <span><i style="background:#9A4E37"></i> Giorno 3</span>
+      <span><i style="background:#5E6B3E"></i> Giorno 4</span>
+      <span><i style="background:#75618A"></i> Giorno 5</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NOTE ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <h2>Note pratiche</h2>
+    </div>
+    <div class="notes">
+      <div class="note"><span class="n">01</span><p><b>Prenota Lascaux IV online.</b> Ingressi a orario fisso e d'estate va sold-out. Arriva 20 minuti prima.</p></div>
+      <div class="note"><span class="n">02</span><p><b>Combinato Castelnaud + Marqueyssac (24,50 €).</b> Valido fino a un anno: puoi usare i due ingressi in giorni diversi.</p></div>
+      <div class="note"><span class="n">03</span><p><b>Auto indispensabile.</b> Trasporti pubblici scarsi e siti sparsi nella campagna.</p></div>
+      <div class="note"><span class="n">04</span><p><b>Bambini sotto i 10 anni gratis</b> in quasi tutti i castelli. A Lascaux i 5–12 anni pagano 15 €.</p></div>
+      <div class="note"><span class="n">05</span><p><b>Pause pranzo 12:30–14:30</b> e molte chiusure domenica/lunedì, soprattutto fuori stagione.</p></div>
+      <div class="note"><span class="n">06</span><p><b>Vuoi la città?</b> Bordeaux e Saint-Émilino sono sulla strada del rientro, a 1h30–2h.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Périgord Noir · 5 giorni da Le Buisson-de-Cadouin</span>
+    <span>Prezzi 2026 verificati · indicativi, da confermare sui siti ufficiali · benzina e pedaggi stimati</span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+/* ---------- CALCOLATORE PREVENTIVO ---------- */
+(function(){
+  var TICKETS_PP = 68;       // biglietti per persona (Cadouin 8 + Castelnaud/Marqueyssac 37 + Lascaux 23)
+  var TOLL_RT = 325;         // pedaggi + traforo A/R, stima
+  var els = {
+    km: document.getElementById('in-km'),
+    cons: document.getElementById('in-cons'),
+    price: document.getElementById('in-price'),
+    people: document.getElementById('in-people'),
+    toll: document.getElementById('in-toll')
+  };
+  function num(el, def){ var v = parseFloat(el.value); return isNaN(v) ? def : v; }
+  function fmt(n){ return Math.round(n).toLocaleString('it-IT'); }
+  function recompute(){
+    var km1 = num(els.km,1130), cons = num(els.cons,6.5), price = num(els.price,1.80),
+        people = Math.max(1, Math.round(num(els.people,2))), toll = els.toll.checked;
+    var kmRT = km1*2;
+    var liters = kmRT*cons/100;
+    var fuel = liters*price;
+    var tickets = TICKETS_PP*people;
+    var tollCost = toll ? TOLL_RT : 0;
+    var total = fuel + tickets + tollCost;
+    // cards in alto
+    document.getElementById('c-km').textContent = fmt(kmRT);
+    document.getElementById('c-fuel').textContent = fmt(fuel);
+    // readout
+    document.getElementById('r-liters').textContent = fmt(liters);
+    document.getElementById('r-fuel').textContent = fmt(fuel);
+    document.getElementById('r-tickets').textContent = fmt(tickets);
+    document.getElementById('r-toll').textContent = fmt(tollCost);
+    document.getElementById('r-total').textContent = fmt(total);
+    document.getElementById('r-toll-k').style.opacity = toll ? 1 : .5;
+  }
+  Object.values(els).forEach(function(el){ el.addEventListener('input', recompute); el.addEventListener('change', recompute); });
+  recompute();
+})();
+
+/* ---------- MAPPA LEAFLET ---------- */
+(function(){
+  if(!window.L) return;
+  var DAY = { base:'#242E38', 1:'#D7B25A', 2:'#3C6661', 3:'#9A4E37', 4:'#5E6B3E', 5:'#75618A' };
+  var stops = [
+    {n:'Le Buisson-de-Cadouin', lat:44.844188, lng:0.904572,  d:'base', p:'Base · casa dell\'amico'},
+    {n:'Chiostro di Cadouin',   lat:44.811496, lng:0.873760,  d:1, p:'8 €'},
+    {n:'Limeuil',               lat:44.886500, lng:0.888600,  d:1, p:'Gratis'},
+    {n:'Château de Castelnaud', lat:44.815958, lng:1.148469,  d:2, p:'13,60 €'},
+    {n:'Jardins de Marqueyssac',lat:44.825462, lng:1.164619,  d:2, p:'combo 24,50 €'},
+    {n:'La Roque-Gageac',       lat:44.825047, lng:1.184259,  d:2, p:'Gratis'},
+    {n:'Château de Beynac',     lat:44.840474, lng:1.145961,  d:2, p:'12,50 €'},
+    {n:'Sarlat-la-Canéda',      lat:44.890891, lng:1.217292,  d:3, p:'Gratis'},
+    {n:'Domme',                 lat:44.801305, lng:1.217048,  d:3, p:'Gratis'},
+    {n:'Lascaux IV (Montignac)',lat:45.058210, lng:1.169711,  d:4, p:'23 €'},
+    {n:'Belvès',                lat:44.776600, lng:1.005700,  d:5, p:'Gratis'},
+    {n:'Monpazier',             lat:44.681300, lng:0.897700,  d:5, p:'Gratis'},
+    {n:'Château des Milandes',  lat:44.823546, lng:1.113543,  d:5, p:'~14 € opz.'}
+  ];
+  var map = L.map('map', {scrollWheelZoom:false}).setView([44.85,1.05], 10);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+    subdomains:'abcd', maxZoom:19,
+    attribution:'&copy; OpenStreetMap &copy; CARTO'
+  }).addTo(map);
+
+  var bounds = [];
+  // linee per giornata
+  var byDay = {};
+  stops.forEach(function(s){ if(s.d!=='base'){ (byDay[s.d]=byDay[s.d]||[]).push([s.lat,s.lng]); } });
+  Object.keys(byDay).forEach(function(d){
+    if(byDay[d].length>1){
+      L.polyline(byDay[d], {color:DAY[d], weight:2.5, opacity:.55, dashArray:'2 7', lineCap:'round'}).addTo(map);
+    }
+  });
+  // marker
+  stops.forEach(function(s){
+    bounds.push([s.lat,s.lng]);
+    var isBase = s.d==='base';
+    var m = L.circleMarker([s.lat,s.lng], {
+      radius: isBase?11:8,
+      fillColor: DAY[s.d], color:'#fff',
+      weight: isBase?3:2, fillOpacity:1
+    }).addTo(map);
+    var lbl = isBase ? 'Base' : ('Giorno '+s.d);
+    m.bindPopup('<b>'+s.n+'</b><br>'+lbl+' · '+s.p);
+  });
+  map.fitBounds(bounds, {padding:[40,40]});
+  map.on('click', function(){ map.scrollWheelZoom.enable(); });
+})();
+</script>
+</body>
+</html>
